@@ -12,9 +12,13 @@ can be customized with this parameter as it follows:
 ```
 http://sas.swisscom.com/sas-server/web/tk9bb15fb8144b4618a2fa3feab428e989tx/pass?lang=en&withLogo=true
 ```
-The following screenshots show the SAS page having withLogo=false (or missing) on the left, and withLogo=true on the right.
-TODO Image
-TODO Image
+
+The following screenshot shows the SAS page with withLogo=false (or missing):
+[[/images/iFrameGuide_1.png]]
+
+The following screenshot shows the SAS page with withLogo=true:
+
+[[/images/iFrameGuide_2.png]]
 
 ### WithClose
 The withClose parameter customizes the handling of the final step in the SAS authentication and signature flow, either for error cases or the successful authentication and signature case. Since the SAS web application can be emdedded in an iFrame, for example, the client might need to customize the way SAS is behaving with regards to closing the window and notifying the embedding client about the finish of the SAS flow.
@@ -29,11 +33,12 @@ http://sas.swisscom.com/sas-server/web/tk9bb15fb8144b4618a2fa3feab428e989tx/pass
 can be customized with this parameter as it follows:
 ```
 http://sas.swisscom.com/sas-server/web/ tk9bb15fb8144b4618a2fa3feab428e989tx/pass?lang=en&withClose=false
-The following screenshots show the SAS success page having withClose=true (or missing) on the left, and withClose=false on the right.
 ```
+The following screenshot shows the SAS success page with withClose=false (or missing):
+[[/images/iFrameGuide_3.png]]
 
-TODO Image
-TODO Image
+The following screenshot shows the SAS success page with withClose=true:
+[[/images/iFrameGuide_4.png]]
 
 ## iFrame
 The SAS web application can be either called in a standalone window/tab or can be invoked in an embedded iFrame. The latter option is more suitable for clients that want to show SAS in a particular area of their website, maintaining this way the overall look and feel and not disrupting the client’s web application flow too much.
