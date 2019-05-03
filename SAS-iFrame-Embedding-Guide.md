@@ -5,9 +5,13 @@ The following sections describe each of these parameters, their usage and the re
 ### WithLogo 
 The withLogo parameter can be used to display the Swisscom logo on each page of the SAS authentication wizard. The value is a boolean (“true”/”false”) and if omitted is “false”.
 An initial SAS URL such as 
+```
 http://sas.swisscom.com/sas-server/web/tk9bb15fb8144b4618a2fa3feab428e989tx/pass?lang=en
+```
 can be customized with this parameter as it follows:
+```
 http://sas.swisscom.com/sas-server/web/tk9bb15fb8144b4618a2fa3feab428e989tx/pass?lang=en&withLogo=true
+```
 The following screenshots show the SAS page having withLogo=false (or missing) on the left, and withLogo=true on the right.
 TODO Image
 TODO Image
@@ -81,7 +85,13 @@ The following JavaScript sample code show how an embedding client can register i
 ```
 
 The following table lists all the possible codes sent by SAS, as part of the event.data field:
-TODO Table
+| Code  | Description |
+| ------------- | ------------- |
+| sas-success  | SAS flow finished successfully. The signature has been communicated back to AIS and then back to the client’s backend.  |
+| sas-error-authentication-failed | SAS flow error, authentication of the user failed (too many wrong password attemps, too many wrong OTP attempts).  |
+| sas-error-invalid-transaction-token | SAS flow error, invalid transaction token/URL. The user might have waited too long and the transaction expired.  |
+| sas-error-user-cancelled  |  SAS flow error, user decided to actively cancel the transaction.  |
+| sas-error-general  |  SAS flow error. Any other error goes here, reason might be known or unknown (e.g. internal server error).  |
 
 Note: the Post Message API makes use of a domain under which the messages are sent. The sending client (in our case SAS) should set a domain, and the receiving party (in our case the embedding client) should check the domain. Since SAS can be embedded under any domain, the Post Messages sent by SAS have a wildcard domain ("*"), and the receiving party is not required to validate it.
 
