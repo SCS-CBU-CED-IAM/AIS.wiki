@@ -1,5 +1,3 @@
-# SAS iFrame Embedding Guide
-
 ## URL Parameters
 Upon request from Swisscom’s All-In Signing service (AIS), the Signature Activation Service (SAS) generates an URL where the browser should be sent to, in order to authenticate the end user and create the final signature. The overall experience and behaviour of SAS can be customized using a set of request parameters that can be added to the generated SAS URL.
 The following sections describe each of these parameters, their usage and the resulting behaviour.
@@ -21,13 +19,14 @@ The withClose parameter is a boolean parameter, with values “true”/”false�
 * “false”: SAS does not display the “Close” nor the “Continue” buttons, in case of error and, respectively, authentication and signature success. When the user reaches the final error or success pages, upon rendering the page, SAS checks whether it is running as standalone web application or embedded in an iFrame/custom window. If running as standalone web application, SAS does nothing. If running as embedded web application, SAS sends a Post Message to the embedding client. See the Post Message API section below for more details on the communication with an embedding client.
 
 An initial SAS URL such as 
-TODO URL Format
+```
 http://sas.swisscom.com/sas-server/web/tk9bb15fb8144b4618a2fa3feab428e989tx/pass?lang=en
-
+```
 can be customized with this parameter as it follows:
-TODO URL Format
+```
 http://sas.swisscom.com/sas-server/web/ tk9bb15fb8144b4618a2fa3feab428e989tx/pass?lang=en&withClose=false
 The following screenshots show the SAS success page having withClose=true (or missing) on the left, and withClose=false on the right.
+```
 
 TODO Image
 TODO Image
@@ -37,7 +36,7 @@ The SAS web application can be either called in a standalone window/tab or can b
 SAS is perfectly capable of running in an iFrame, in almost any size combination. Moreover, SAS is compatible and supports any 3rd party content blocking policy, therefore running fine in any browser configuration (i.e. with or without session cookies).
 To embed SAS in an iFrame, a client needs first to obtain the SAS URL, by calling AIS and requesting a new user authentication (nothing special here, this is the same initial step as with running SAS in a standalone window/tab). Once the URL is obtained, a client can use the HTML and JavaScript code below to embed SAS in an iFrame:
 
-TODO Format Code ------
+```
 <html lang="en">
 <head>
     <script type="text/javascript">
@@ -57,7 +56,7 @@ TODO Format Code ------
         <iframe name="sas-iframe" src="${sasUrl}" class="sas-iframe"></iframe>
     </div>
 </body>
------------------- TODO Format Code
+```
 
 The red JavaScript code registers an event listener for messages sent by SAS (see the Post Message API section below for more information). This part is entirely optional. No JavaScript error is raised if this part is omitted. The actual handling of a SAS event is up to the client (e.g. navigate to some Success/Error page, display a message to the user, close the windows, etc).
 The actual embedding (green code above) is pretty simple. The client can use CSS to customize how the iFrame looks and what dimensions it has.
@@ -67,7 +66,7 @@ For cases when the SAS web application is embedded in an iFrame or managed windo
 The embedding client has the chance to listen to these messages and act on them: resume its internal flow and/or close the managed window, close the iFrame or take the user to some different page.
 The following JavaScript sample code show how an embedding client can register itself to Post Messages sent by SAS:
 
-TODO Format Code -----------
+```
 <script type="text/javascript">
     window.addEventListener('message', function (event) {
         alert('Received message from iFrame: ' + event.data);
@@ -79,7 +78,7 @@ TODO Format Code -----------
         }
     }, false);
 </script>
--------------------------
+```
 
 The following table lists all the possible codes sent by SAS, as part of the event.data field:
 TODO Table
