@@ -34,10 +34,10 @@ can be customized with this parameter as it follows:
 ```
 http://sas.swisscom.com/sas-server/web/ tk9bb15fb8144b4618a2fa3feab428e989tx/pass?lang=en&withClose=false
 ```
-The following screenshot shows the SAS success page with withClose=false (or missing):
+The following screenshot shows the SAS success page with withClose=true (or missing):
 [[/images/iFrameGuide_3.png]]
 
-The following screenshot shows the SAS success page with withClose=true:
+The following screenshot shows the SAS success page with withClose=false:
 [[/images/iFrameGuide_4.png]]
 
 ## iFrame
@@ -67,8 +67,8 @@ To embed SAS in an iFrame, a client needs first to obtain the SAS URL, by callin
 </body>
 ```
 
-The red JavaScript code registers an event listener for messages sent by SAS (see the Post Message API section below for more information). This part is entirely optional. No JavaScript error is raised if this part is omitted. The actual handling of a SAS event is up to the client (e.g. navigate to some Success/Error page, display a message to the user, close the windows, etc).
-The actual embedding (green code above) is pretty simple. The client can use CSS to customize how the iFrame looks and what dimensions it has.
+The JavaScript code above registers an event listener for messages sent by SAS (see the Post Message API section below for more information). This part is entirely optional. No JavaScript error is raised if this part is omitted. The actual handling of a SAS event is up to the client (e.g. navigate to some Success/Error page, display a message to the user, close the windows, etc).
+The actual embedding of SAS in an iFrame is pretty simple. The client can use CSS to customize how the iFrame looks and what dimensions it has.
 
 ## Post Message API
 For cases when the SAS web application is embedded in an iFrame or managed window, the SAS web application makes use of the Post Message JavaScript API to communicate with the embedding client and notify it when the SAS flow has finished with success or error. In case of an error, there is also some info on the reason why the flow finished with error. 
