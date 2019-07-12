@@ -126,9 +126,13 @@ While there are a couple of ways in which the internal WebView of a native app c
 1. Make the native app register as a listener of the WebView's URL changing events 
 2. When the URL changes it means the SAS web app has moved one step. This step could be one intermediate or could be a final step: success (the user was authenticated successfully), cancel (the user cancelled the transaction) or some error case. 
 3. To learn what the SAS web app is doing, the native app follows the URLs as they are changing, looking for slices of text that indicate various steps in which the SAS web app is currently. 
+
     a. Search for **"postCode=sas-success"** in the URL. If this slice of text is found, the transaction is finished and the WebView can be closed
+
     b. Search for **"postCode=sas-error-user-cancelled"** in the URL. If this slice of text is found, the user cancelled the transaction.
+
     c. Search for **"postCode=sas-error"** in the URL. If this slice of text is found (and it is not the case above, #b) then some other error occurred (e.g. timeout)
+
     d. None of the cases above happens: the transaction is not yet finished
 
 Check also the chapter above (PostMessage API) for a description of all the values that the postCode URL parameter can take.
