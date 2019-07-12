@@ -70,6 +70,24 @@ To embed SAS in an iFrame, a client needs first to obtain the SAS URL, by callin
 The JavaScript code above registers an event listener for messages sent by SAS (see the Post Message API section below for more information). This part is entirely optional. No JavaScript error is raised if this part is omitted. The actual handling of a SAS event is up to the client (e.g. navigate to some Success/Error page, display a message to the user, close the windows, etc).
 The actual embedding of SAS in an iFrame is pretty simple. The client can use CSS to customize how the iFrame looks and what dimensions it has.
 
+## iFrame sandbox
+The iFrame element that embeds SAS can be configured to run SAS in a sandboxed environment. For this, SAS requires a special sandbox policy configuration, with the following value:
+```
+<body> 
+    <div class="iframe-container"> 
+        <iframe name="sas-iframe"  
+                src="${sasUrl}"  
+                class="sas-iframe" 
+                sandbox="allow-forms allow-scripts allow-same-origin"
+        ></iframe> 
+    </div> 
+</body>
+```
+The policy is required in this form because: 
+* "allow-form": SAS uses forms to transfer data from one step to another 
+* "allow-scripts": SAS uses JavaScript to perform client-side validation (there is also server-side validation) and to move the user to the next step 
+* "allow-same-origin": SAS loads JavaScript files and other resources from its own domain, which will, in most cases, be different than the domain of the application that is embedding SAS.
+
 ## Post Message API
 For cases when the SAS web application is embedded in an iFrame or managed window, the SAS web application makes use of the Post Message JavaScript API to communicate with the embedding client and notify it when the SAS flow has finished with success or error. In case of an error, there is also some info on the reason why the flow finished with error. 
 The embedding client has the chance to listen to these messages and act on them: resume its internal flow and/or close the managed window, close the iFrame or take the user to some different page.
@@ -101,4 +119,16 @@ The following table lists all the possible codes sent by SAS, as part of the eve
 
 Note: the Post Message API makes use of a domain under which the messages are sent. The sending client (in our case SAS) should set a domain, and the receiving party (in our case the embedding client) should check the domain. Since SAS can be embedded under any domain, the Post Messages sent by SAS have a wildcard domain ("*"), and the receiving party is not required to validate it.
 
+## Mobile native app embed
+The SAS web application can be embedded in a mobile native app, via the use of an internal WebView. Both Android and iOS applications sport a similar component, which allows the native application to open the SAS web app inside its own running context.  
 
+While there are a couple of ways in which the internal WebView of a native app can learn and control the web app, the following approach is recommended for the native app to learn what the SAS web application is actually doing in the internal WebView: 
+1. Make the native app register as a listener of the WebView's URL changing events 
+2. When the URL changes it means the SAS web app has moved one step. This step could be one intermediate or could be a final step: success (the user was authenticated successfully), cancel (the user cancelled the transaction) or some error case. 
+3. To learn what the SAS web app is doing, the native app follows the URLs as they are changing, looking for slices of text that indicate various steps in which the SAS web app is currently. 
+   a. Search for "postCode=sas-success" in the URL. If this slice of text is found, the transaction is finished and the WebView can be closed 
+   b. Search for "postCode=sas-error-user-cancelled" in the URL. If this slice of text is found, the user cancelled the transaction. 
+   c. Search for "postCode=sas-error" in the URL. If this slice of text is found (and it is not the case above, #b) then some other error occurred (e.g. timeout)  
+   d. None of the cases above happens: the transaction is not yet finished 
+
+Check also the chapter above (PostMessage API) for a description of all the values that the postCode URL parameter can take.
