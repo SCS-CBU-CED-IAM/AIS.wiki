@@ -1,0 +1,1 @@
+With the introduction of new certificates for the issuance of advanced and qualified digital signatures, the size of the signature object might change. Client implementations must consider this, since the approximate size of the signature must be calculated beforehand. This page will include some numbers which should help to adapt the code accordingly, if necessary.
