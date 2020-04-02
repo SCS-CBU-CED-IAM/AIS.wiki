@@ -1,4 +1,11 @@
+## New padding algorithm ##
+
+With the introduction of the new issuing Diamant and Saphir CA 4, the padding algorithm for the issuance of the signature will change from the current RSASSA-PKCS1-v1_5 to the new RSASSA-PSS. The key size also increases from 2048 to 3072. The client implementation must make sure that there is no validation errors on the source code in case a third-party library is used which does not support the algorithm yet. 
+
+## Signature Size ##
+
 With the introduction of new certificates for the issuance of timestamps and advanced and qualified digital signatures, the size of the signature object will increase slightly. Client implementations must consider this, since the approximate size of the signature must be calculated beforehand. This page will include some numbers which should help to adapt the code accordingly, if necessary.
+
 
 The numbers show the signature size when using:
 1. The current issuing Swisscom Saphir and Diamant CA 2 with the current Timestamp Service TSA 3
