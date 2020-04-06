@@ -7,7 +7,7 @@ With the introduction of the new issuing Diamant and Saphir CA 4, the padding al
 With the introduction of new certificates for the issuance of timestamps and advanced and qualified digital signatures, the size of the signature object will increase slightly. Client implementations must consider this, since the approximate size of the signature must be calculated beforehand. This page will include some numbers which should help to adapt the code accordingly, if necessary.
 
 
-The numbers show the signature size when using:
+The sample numbers below should reflect the impact in the signature size in following cases:
 1. The current issuing Swisscom Saphir and Diamant CA 2 with the current Timestamp Service TSA 3
 2. The upcoming issuing Swisscom Saphir and Diamant CA 4 with the current Timestamp Service TSA 3
 3. The upcoming issuing Swisscom Saphir and Diamant CA 4 with the upcoming Timestamp Service TSU 4.1
