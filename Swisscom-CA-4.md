@@ -45,5 +45,5 @@ Comparing the first an the third tables, we observe an increment of:
 * around 3 000 bytes for the timestamp
 * around 5 000 bytes for the signatures
 
-Taking as a reference the Swisscom All-In Signing iText samples available under these Github account, the client implementation estimates a size of 30 000 bytes for CMS signatures and 15 000 bytes for timestamps. These numbers still work with the increased sizes. However, it's up to client implementation to decide if the estimated sized should be increased in the source code accordingly or not.
+Taking as a reference the Swisscom All-In Signing iText samples available under these Github account, the client implementation estimates a size of 30 000 bytes for CMS signatures and 15 000 bytes for timestamps. These numbers still work with the increased sizes. However, it's up to the reader to decide if the estimated sized should be increased accordingly in the source code of the client implementation or not.
 
