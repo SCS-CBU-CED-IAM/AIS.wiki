@@ -26,12 +26,12 @@ Both the new issuing CAs and the new Timestamp service have an impact on the siz
 | Personal Qualified | Diamant CA 2 | Root CA 2 | TSA 3 | 12964 |
 | Timestamp | TSS CA 2 | Root CA 2 | TSA 3 | 8760 |
 
-### 2. Swisscom CA 2 with Timestamp Service Swisscom TSA 4.1 ###
+### 2. Swisscom CA 2 with Timestamp Service Swisscom TSU 4.1 ###
 | Signature Type | Issuing CA | Root CA | Timestamp Service | Signature Size |
 | -------------- |:----------:| :------:| ----------------- | -------------- |
-| Organization| Saphir CA 2 | Root CA 2 | TSA 4.1 | 15310 |
-| Personal Advanced | Saphir CA 2 | Root CA 2 | TSA 4.1 | 15666 |
-| Personal Qualified | Diamant CA 2 | Root CA 2 | TSA 4.1 | 15863 |
+| Organization| Saphir CA 2 | Root CA 2 | TSU 4.1 | 15310 |
+| Personal Advanced | Saphir CA 2 | Root CA 2 | TSU 4.1 | 15666 |
+| Personal Qualified | Diamant CA 2 | Root CA 2 | TSU 4.1 | 15863 |
 
 "Timestamp" row omitted on this table since it's equal to the one in the last table.
 
