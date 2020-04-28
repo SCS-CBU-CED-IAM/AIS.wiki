@@ -12,8 +12,9 @@ With the introduction of new certificates for the issuance of timestamps and adv
 
 The sample numbers below should reflect the impact in the signature size in following cases:
 1. The current issuing Swisscom Saphir and Diamant CA 2 with the current Timestamp Service TSA 3
-2. The upcoming issuing Swisscom Saphir and Diamant CA 4 with the current Timestamp Service TSA 3
-3. The upcoming issuing Swisscom Saphir and Diamant CA 4 with the upcoming Timestamp Service TSU 4.1
+2. The current issuing Swisscom Saphir and Diamant CA 2 with the upcoming Timstamp Service TSU 4.1
+3. The upcoming issuing Swisscom Saphir and Diamant CA 4 with the current Timestamp Service TSA 3
+4. The upcoming issuing Swisscom Saphir and Diamant CA 4 with the upcoming Timestamp Service TSU 4.1
 
 Both the new issuing CAs and the new Timestamp service have an impact on the size of the signature. 
 
@@ -25,7 +26,16 @@ Both the new issuing CAs and the new Timestamp service have an impact on the siz
 | Personal Qualified | Diamant CA 2 | Root CA 2 | TSA 3 | 12964 |
 | Timestamp | TSS CA 2 | Root CA 2 | TSA 3 | 8760 |
 
-### 2. Swisscom CA 4 with Timestamp Service Swisscom TSA 3 ###
+### 2. Swisscom CA 2 with Timestamp Service Swisscom TSA 4.1 ###
+| Signature Type | Issuing CA | Root CA | Timestamp Service | Signature Size |
+| -------------- |:----------:| :------:| ----------------- | -------------- |
+| Organization| Saphir CA 2 | Root CA 2 | TSA 4.1 | 15310 |
+| Personal Advanced | Saphir CA 2 | Root CA 2 | TSA 4.1 | 15666 |
+| Personal Qualified | Diamant CA 2 | Root CA 2 | TSA 4.1 | 15863 |
+
+"Timestamp" row omitted on this table since it's equal to the one in the last table.
+
+### 3. Swisscom CA 4 with Timestamp Service Swisscom TSA 3 ###
 | Signature Type | Issuing CA | Root CA | Timestamp Service | Signature Size |
 | -------------- |:----------:| :------:| ----------------- | -------------- |
 | Organization Advanced| Saphir CA 4 | Root CA 4 | TSA 3 | 15020 |
@@ -35,7 +45,7 @@ Both the new issuing CAs and the new Timestamp service have an impact on the siz
 
 "Timestamp" row omitted on this table since it's equal to the one in the first table.
 
-### 3. Swisscom CA 4 with new Timestamp Service Swisscom TSU 4.1 ###
+### 4. Swisscom CA 4 with new Timestamp Service Swisscom TSU 4.1 ###
 | Signature Type | Issuing CA | Root CA | Timestamp Service | Signature Size |
 | -------------- |:----------:| :------:| ----------------- | -------------- |
 | Organization Advanced | Saphir CA 4 | Root CA 4 | TSU 4.1 | 17921 |
@@ -44,7 +54,7 @@ Both the new issuing CAs and the new Timestamp service have an impact on the siz
 | Personal Qualified | Diamant CA 4 | Root CA 4 | TSU 4.1 | 18644 |
 | Timestamp | TSS CA 4.1 | Root CA 4 | TSU 4.1 | 12134 |
 
-Comparing the first an the third tables, we observe an increment of:
+Comparing the first an the fourth tables, we observe an increment of:
 * around 3 000 bytes for the timestamp
 * around 5 000 bytes for the signatures
 
