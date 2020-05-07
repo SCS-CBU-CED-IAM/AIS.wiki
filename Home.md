@@ -6,3 +6,7 @@ Welcome to the Swisscom's All-In Signing Service wiki!
 ## Swisscom CA 4
 [Swisscom CA 4](https://github.com/SCS-CBU-CED-IAM/AIS/wiki/Swisscom-CA-4)
 
+## Distinguished Name: Use of Evidence Attributes
+[Distinguished Name: Use of Evidence Attributes](https://github.com/SCS-CBU-CED-IAM/AIS/wiki/Distinguished-Name:-Use-of-Evidence-Attributes)
+
+
