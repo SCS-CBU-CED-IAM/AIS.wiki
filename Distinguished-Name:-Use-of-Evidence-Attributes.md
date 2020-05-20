@@ -44,4 +44,4 @@ References to unknown templates result in an error.
 
 Please take into consideration:
 * Your configured DN pattern must exactly match the template in order for the feature to work. Otherwise a "Invalid Distinguished Name" error would be returned by AIS in the SignResponse.
-* The use of the ${country} variable is limited to distinguished names not containing the _organisation_ attribute. 
+* The ${country} variable shall not be used if the distinguished name not contains the _organisation_ (_O_) attribute. 
