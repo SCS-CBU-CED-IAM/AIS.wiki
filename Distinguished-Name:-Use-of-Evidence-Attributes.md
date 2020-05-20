@@ -1,6 +1,6 @@
 _NOTE: this Feature wasn't released yet. It will be available soon._
 
-# Use of Evidence Attributes
+## Evidence Attributes
 
 All-In Signing Service customers using the Smart Registration Service (a.k.a. "Registration Authority Service") can benefit of a new feature allowing variable substitution with attributes of registered evidences for the Distinguished Name.
 
@@ -29,9 +29,11 @@ An additional mechanism of this new feature allows the usage of pre-defined temp
 Currently there are two available templates:
 
 Template "name", which translates to:
+
 cn=${given_name} ${family_name},pseudonym=${evidence_id},c=${country},serialNumber=${evidence_id}
 
 Template "pseudonym", which translates to:
+
 cn=${given_name} ${family_name},givenname=${given_name},surname=${family_name},c=${country},serialNumber=${evidence_id}
 
 References to unknown templates result in an error.
