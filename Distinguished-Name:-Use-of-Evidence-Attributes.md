@@ -29,11 +29,11 @@ An additional mechanism of this new feature allows the usage of pre-defined temp
 ````
 Currently there are two available templates:
 
-Template "name", which translates to:
+Template "pseudonym", which translates to:
 ```
 cn=${given_name} ${family_name},pseudonym=${evidence_id},c=${country},serialNumber=${evidence_id}
 ````
-Template "pseudonym", which translates to:
+Template "name", which translates to:
 ```
 cn=${given_name} ${family_name},givenname=${given_name},surname=${family_name},c=${country},serialNumber=${evidence_id}
 ````
