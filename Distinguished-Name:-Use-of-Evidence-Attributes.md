@@ -1,5 +1,3 @@
-_NOTE: this Feature wasn't released yet. It will be available soon._
-
 ## Evidence Attributes
 
 All-In Signing Service customers using the Smart Registration Service (a.k.a. "Registration Authority Service") can benefit of a new feature allowing variable substitution with attributes of registered evidences for the Distinguished Name.
