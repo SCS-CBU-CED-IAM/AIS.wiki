@@ -24,7 +24,7 @@ References to undefined properties will result in an error.
 An additional mechanism of this new feature allows the usage of pre-defined templates for the most usual distinguished names. For example, it is possible to specify following distinguished name:
 ```
 "sc.CertificateRequest": {
- "sc.DistinguishedName": "template:pseudonym"
+ "sc.DistinguishedName": "template:name"
 }
 ````
 Currently there are two available templates:
