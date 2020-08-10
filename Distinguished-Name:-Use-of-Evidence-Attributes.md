@@ -6,7 +6,7 @@ Prerequisites:
 * the Customer's account has "Identity Verification" enabled i.e. all signers must have been identified and registered in RAS/SRS 
 * the SignRequest must include a "stepUpAuthorisation" element with the corresponding MSISDN and other authorisation data (please refer to the Reference Guide for detailed information about the SignRequest elements)
 
-The current approach used by many customers is to perform a verifyCall() in order to get the evidenceId and further attributes needed for building the Distinguished Name. New, evidence properties registered in the Smart Registration Service can be referenced like this:
+The current approach used by many customers is to perform a verifyCall() in order to get the evidenceId and further attributes needed for building the Distinguished Name. Now, evidence properties registered in the Smart Registration Service can be referenced like this:
 ```
 "sc.CertificateRequest": {
  "sc.DistinguishedName": "cn=${given_name} ${family_name},c=${country},serialNumber=${evidence_id}",
