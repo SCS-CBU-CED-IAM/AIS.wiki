@@ -1,10 +1,10 @@
-## PAdES
+_**PAdES**_ (PDF Advanced Electronic Signatures) is a set of restrictions and extensions to PDF making it suitable for Electronic Signatures.
 
-PAdES (PDF Advanced Electronic Signatures) is a set of restrictions and extensions to PDF making it suitable for Advanced Electronic Signature.
+* The signature is included in a data structure in the PDF as a CMS binary encoded object
 
-* the signature is included in a data structure in the PDF as a CMS binary encoded object
-* the Validation Data is the Data necessary to validate an electronic signature: CA Certificate(s), OCSP, CRL
-* a LTV (Long-Term Validation) signature is valid after the signing certificate is expired, even after the Validation Data is not available online anymore
+* _**Validation Data**_ is the Data necessary to validate an electronic signature: CA Certificate(s), OCSP, CRL
+
+* a _**LTV (Long-Term Validation)**_ signature is valid after the signing certificate is expired, even after the Validation Data is not available online anymore
 
 **To issue a PADES-LTV-conform signature with Swisscom's All-In Signing Service:**
 
