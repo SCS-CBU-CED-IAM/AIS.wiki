@@ -8,7 +8,7 @@ _**PAdES**_ (PDF Advanced Electronic Signatures) is a set of restrictions and ex
 
 **To issue a PADES-LTV-conform signature with Swisscom's All-In Signing Service:**
 
-* the SignatureStandard element must be set to "PAdES" in order for AIS to correctly process and embed in the signature object the corresponding attributes according to the standard
+* the SignatureStandard element must be set to "PAdES" in order for AIS to correctly process and embed in the signature object the corresponding attributes as defined by the standard
 * the AddRevocationInformation element must be present so the validation information is delivered by the service
 * for CMS signatures (both static and on-demand) the type of the AddRevocationInformation is not necessary, since it will automatically match the defined signature standard. 
 
@@ -18,13 +18,13 @@ _**PAdES**_ (PDF Advanced Electronic Signatures) is a set of restrictions and ex
         "OptionalInputs": {
             ...
             "SignatureType": "urn:ietf:rfc:3369",
-            **"sc.SignatureStandard" : "PAdES",**
+            "sc.SignatureStandard" : "PAdES",
             ...
         }
         "AddTimestamp": {
             "@Type": "urn:ietf:rfc:3161"
         },
-        **"sc.AddRevocationInformation": {}**
+        "sc.AddRevocationInformation": {}
 }
 ```
 
@@ -42,8 +42,8 @@ You must ensure that the Validation Information is included in the document.
    "@Profile": "http://ais.swisscom.ch/1.1",
    "Result": {"ResultMajor": "urn:oasis:names:tc:dss:1.0:resultmajor:Success"},
    "OptionalOutputs": {"sc.RevocationInformation":    {
-      **"sc.CRLs": {"sc.CRL": "MIIFbT...sgEnCA=="},**
-      **"sc.OCSPs": {"sc.OCSP": "MIIItw...0lUAuO"}**
+      "sc.CRLs": {"sc.CRL": "MIIFbT...sgEnCA=="},
+      "sc.OCSPs": {"sc.OCSP": "MIIItw...0lUAuO"}
    }},
    "SignatureObject": {"Base64Signature":    {
       "@Type": "urn:ietf:rfc:3369",
