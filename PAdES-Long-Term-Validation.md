@@ -57,7 +57,7 @@ The delivered OCSPs and CRLs must be included in the DSS dictionary object. See 
 
 ### How do you check this with Adobe Reader? 
 
-First a couple of clicks:
+Open the signed PDF with Adobe. Now a couple of clicks:
 
 1. Signature Panel -> Signatures -> right-click on the Signature -> Show Signature Properties
 2. Signature Properties -> Advanced Properties -> Timestamp Authority -> Show Certificate 
@@ -67,9 +67,13 @@ There you must read something like the following:
 _The selected certificate is considered valid because it has not been revoked as verified using the Online Certificate Status Protocol (OCSP) response that was **embedded in the document**._
 
 ### References:
+
 https://documents.swisscom.com/product/1000255-Digital_Signing_Service/Documents/Reference_Guide/Reference_Guide-All-in-Signing-Service-en.pdf
+
 https://en.wikipedia.org/wiki/PDF
+
 https://en.wikipedia.org/wiki/PAdES
+
 http://www.etsi.org/deliver/etsi_ts%5C102700_102799%5C10277804%5C01.01.02_60%5Cts_10277804v010102p.pdf
 
 
