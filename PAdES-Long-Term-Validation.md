@@ -56,17 +56,6 @@ You must ensure that the Validation Information is included in the document. Con
 
 The delivered OCSPs and CRLs must be included in the DSS dictionary object. See PDF specification for further information. 
 
-### How do you check this with Adobe Reader? 
-
-Open the signed PDF with Adobe. Now a couple of clicks:
-
-1. Signature Panel -> Signatures -> right-click on the Signature -> Show Signature Properties
-2. Signature Properties -> Advanced Properties -> Timestamp Authority -> Show Certificate 
-3. Certificate Viewer -> go to tab "Revocation". 
-
-There you must read something like the following:
-_The selected certificate is considered valid because it has not been revoked as verified using the Online Certificate Status Protocol (OCSP) response that was **embedded in the document**._
-
 ### References:
 
 https://documents.swisscom.com/product/1000255-Digital_Signing_Service/Documents/Reference_Guide/Reference_Guide-All-in-Signing-Service-en.pdf
