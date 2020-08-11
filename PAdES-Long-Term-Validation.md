@@ -8,8 +8,8 @@ _**PAdES**_ (PDF Advanced Electronic Signatures) is a set of restrictions and ex
 
 **To issue a PADES-LTV-conform signature with Swisscom's All-In Signing Service:**
 
-* the SignatureStandard element must be set to "PAdES" in order for AIS to correctly process and embed in the signature object the corresponding attributes as defined by the standard
-* the AddRevocationInformation element must be present so the validation information is delivered by the service
+* the _**SignatureStandard**_ element must be set to _**PAdES**_ in order for AIS to correctly process and embed in the signature object the corresponding attributes as defined by the standard
+* the _**AddRevocationInformation**_ element must be present so the validation information is delivered by the service
 * for CMS signatures (both static and on-demand) the type of the AddRevocationInformation is not necessary, since it will automatically match the defined signature standard. 
 
 ```
@@ -34,7 +34,7 @@ You must ensure that the Validation Information is included in the document. Con
 
 * For PAdES signatures, the Validation Information is embedded in the signature object as an unauthenticated attribute 
 * The timestamp validation information must also be available in the document
-* Since the timestamp is a CAdES signature, its validation information is delivered as a separated object in the OptionalOutputs element
+* Since the timestamp is a CAdES signature, its validation information is delivered as a separated object in the _**OptionalOutputs**_ element
 * It's up to the signing application (i.e. the one invoking the service) to embed these validation information in the PDF
 
 ```
