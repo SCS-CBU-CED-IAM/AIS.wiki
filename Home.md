@@ -9,7 +9,7 @@ Welcome to the Swisscom's All-In Signing Service wiki!
 ## Distinguished Name: Use of Evidence Attributes
 [Distinguished Name: Use of Evidence Attributes](https://github.com/SCS-CBU-CED-IAM/AIS/wiki/Distinguished-Name:-Use-of-Evidence-Attributes)
 
-## PAdES Long-Term Validation:
+## PAdES Long-Term Validation
 [PAdES Long Term Validation](https://github.com/SCS-CBU-CED-IAM/AIS/wiki/PAdES-Long-Term-Validation)
 
 
