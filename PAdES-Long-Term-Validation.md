@@ -2,7 +2,7 @@ _**PAdES**_ (PDF Advanced Electronic Signatures) is a set of restrictions and ex
 
 * The signature is included in a data structure in the PDF as a CMS binary encoded object
 
-* _**Validation Data**_ is the Data necessary to validate an electronic signature: CA Certificate(s), OCSP, CRL
+* _**Validation Data**_ is the data necessary to validate an electronic signature: CA Certificate(s), OCSP, CRL
 
 * A _**LTV (Long-Term Validation)**_ signature is valid after the signing certificate is expired, even after the Validation Data is not available online anymore
 
