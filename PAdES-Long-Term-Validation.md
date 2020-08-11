@@ -34,7 +34,7 @@ _**PAdES**_ (PDF Advanced Electronic Signatures) is a set of restrictions and ex
 You must ensure that the Validation Information is included in the document. Considerations:
 
 * For PAdES signatures, the Validation Information is embedded in the signature object as an unauthenticated attribute 
-* The timestamp validation information must also be available in the document
+* However: the timestamp validation information must also be available in the document
 * Since the timestamp is a CAdES signature, its validation information is delivered as a separated object in the _**OptionalOutputs**_ element
 * It's up to the signing application (i.e. the one invoking the service) to embed these validation information in the PDF
 
