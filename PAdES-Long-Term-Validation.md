@@ -30,11 +30,12 @@ _**PAdES**_ (PDF Advanced Electronic Signatures) is a set of restrictions and ex
 
 **To ensure your signed PDF is LTV-enabled:**
 
-You must ensure that the Validation Information is included in the document. 
+You must ensure that the Validation Information is included in the document. Considerations:
 
-* For the PAdES standard, AIS includes the Validation Information as an unauthenticated attribute in the signature object. 
-* The timestamp validation information must also be included and the timestamp
-* Since the timestamp is a CAdES signature, the Validation Information related to the Timestamp is delivered as a separated object in the SignResponse
+* For PAdES signatures, the Validation Information is embedded in the signature object as an unauthenticated attribute 
+* The timestamp validation information must also be available in the document
+* Since the timestamp is a CAdES signature, its validation information is delivered as a separated object in the OptionalOutputs element
+* It's up to the signing application (i.e. the one invoking the service) to embed these validation information in the PDF
 
 ```
 "SignResponse": {
@@ -52,13 +53,17 @@ You must ensure that the Validation Information is included in the document.
 }
 ```
 
-The OCSPs and CRLs must be included in the document as part of the DSS dictionary object. See PDF specification for further information. 
+The delivered OCSPs and CRLs must be included in the DSS dictionary object. See PDF specification for further information. 
 
 ### How do you check this with Adobe Reader? 
 
-Signature Panel -> Signatures -> right-click on the Signature -> Show Signature Properties
-Signature Properties -> Advanced Properties -> Timestamp Authority -> Show Certificate 
-Certificate Viewer -> go to tab "Revocation". There you must read:
+First a couple of clicks:
+
+1. Signature Panel -> Signatures -> right-click on the Signature -> Show Signature Properties
+2. Signature Properties -> Advanced Properties -> Timestamp Authority -> Show Certificate 
+3. Certificate Viewer -> go to tab "Revocation". 
+
+There you must read something like the following:
 _The selected certificate is considered valid because it has not been revoked as verified using the Online Certificate Status Protocol (OCSP) response that was **embedded in the document**._
 
 ### References:
