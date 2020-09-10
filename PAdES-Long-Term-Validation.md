@@ -6,7 +6,7 @@ _**PAdES**_ (PDF Advanced Electronic Signatures) is a set of restrictions and ex
 
 * A _**LTV (Long-Term Validation)**_ signature is valid after the signing certificate is expired, even after the Validation Data is not available online anymore
 
-**To issue a PADES-LTV-conform signature with Swisscom's All-In Signing Service:**
+**To issue a PADES-conform LTV signature with Swisscom's All-In Signing Service:**
 
 * the _**SignatureStandard**_ element must be set to _**PAdES**_ in order for AIS to correctly process and embed in the signature object the corresponding attributes as defined by the standard
 * the _**AddTimestampp**_ element must be present, in order for the timestamp to be included in the signature
@@ -53,8 +53,11 @@ You must ensure that the Validation Information is included in the document. Con
    }}
 }
 ```
-
 The delivered OCSPs and CRLs must be included in the DSS dictionary object. See PDF specification for further information. 
+
+**To ensure your signed PDF is PAdES-B-T compliant:**
+
+You must set the subfilter as the PAdES-defined "ETSI.CAdES.detached" (and NOT "adbe.pkcs7.detached“)
 
 ### References:
 
