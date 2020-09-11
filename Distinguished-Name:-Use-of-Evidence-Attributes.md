@@ -43,3 +43,6 @@ References to unknown templates result in an error.
 Please take into consideration:
 * Your configured DN pattern must exactly match the template in order for the feature to work. Otherwise a "Invalid Distinguished Name" error would be returned by AIS in the SignResponse.
 * The ${country} variable shall NOT be used if the distinguished name contains the _organisation (O)_ attribute. 
+
+**NOTE:**
+The verify() call is still available in case a customer wants to verify the registration status of a signatory. The usage of this functionality is optional and not related to the new feature: you can use the verify call on the basis of either the pseudonym or the name/surname independently of the DN provided later in the signature request.
