@@ -59,8 +59,10 @@ The delivered OCSPs and CRLs must be included in the DSS dictionary object. See 
 
 You must set the subfilter as the PAdES-defined "ETSI.CAdES.detached" (and NOT "adbe.pkcs7.detached“)
 
-**In case you need your signed PDF to be PAdES LTA compliant:**
+**In case you need your signed PDF to be PAdES LTA compliant**
+
 The document must include two timestamps:
+
 * The one included in the signature, this is already ensured by AIS if the "AddTimestamp" element is included in the sign request as described above
 * An additional one, issued by timestamping the already signed document sending an additional sign request with timestamp as signature type
 
