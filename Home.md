@@ -1,4 +1,7 @@
-Welcome to the Swisscom's All-In Signing Service wiki!
+Welcome to the Swisscom's All-In Signing Service wiki: This wiki page will be no longer maintained.
+
+## The official AIS Wiki was migrated here
+https://github.com/SwisscomTrustServices/AIS/wiki
 
 ## Signature Activation Service (SAS) Integration Guide
 [iFrame Embedding Guide](https://github.com/SCS-CBU-CED-IAM/AIS/wiki/SAS-iFrame-Embedding-Guide)
